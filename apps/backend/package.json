@@ -9,6 +9,9 @@
     "start": "node ./dist/server.js",
     "dev": "pnpm run build && pnpm run start"
   },
+  "devDependencies": {
+    "@repo/db":"workspace:*"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",

@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from 'next/link'
+import {prismaClient} from '@repo/db/client'
 
-export default function Home() {
+export default async function Home() {
+  const users= await prismaClient.user.findMany()
   return (
     <>
     <div>
@@ -15,6 +17,11 @@ export default function Home() {
       <button className=" border p-5 m-5">chat</button>
       </Link>
     </div>
+    <div>
+      {JSON.stringify(users)}
+    </div>
     </>
   );
 }
+
+
