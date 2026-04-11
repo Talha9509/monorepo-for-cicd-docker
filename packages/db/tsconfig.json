@@ -1,11 +1,13 @@
 {
     "extends": "@repo/typescript-config/base.json",
     "compilerOptions": {
-    "outDir": "dist",
+    "outDir": "./dist",
+    "rootDir": "./src",
     "module": "ESNext",
     "target": "ES2022",
     "declaration": true,
-    "moduleResolution": "Bundler"
+    "moduleResolution": "Bundler",
+    "types": ["node"]
   },
   "include": ["src"]
 }

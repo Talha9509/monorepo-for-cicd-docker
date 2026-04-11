@@ -1,10 +1,15 @@
-import {PrismaClient} from "@prisma/client"
-import { PrismaNeon } from "@prisma/adapter-neon";
+// import {PrismaClient} from "@prisma/client"
 
-const adapter = new PrismaNeon({
-  connectionString: process.env.DATABASE_URL
-});
+// export const prismaClient:PrismaClient= new PrismaClient();
 
+import { PrismaClient } from '@prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
+import 'dotenv/config'
+
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
+console.log( process.env.DATABASE_URL)
 console.log(adapter)
 
-export const prismaClient= new PrismaClient({adapter});
+export const prismaClient = new PrismaClient({
+  adapter
+})

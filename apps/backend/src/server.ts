@@ -4,10 +4,11 @@ import {prismaClient} from '@repo/db/client'
 const app=express()
 const port=3001
 
-app.get("/home",(req ,res)=>{
-    const a=prismaClient.user.create({
+app.get("/home",async (req ,res)=>{
+    const a= await prismaClient.user.create({
         data:{
-            name:"as"
+            name:"as",
+            pass:"qw"
         }
     })
     if(!a){
